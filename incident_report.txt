@@ -1,0 +1,38 @@
+SECURITY LOG INVESTIGATION REPORT
+
+Project: Security Log Detection and Incident Investigation Lab
+Data: Simulated login events
+Time zone: UTC
+
+ALERT SUMMARY
+
+The detection rule flagged repeated failed login attempts for the
+account "alex" from the example IP address 198.51.100.23.
+
+TIMELINE
+
+09:02–09:06: Five failed login attempts.
+09:07: A successful login for the same account and source IP.
+
+WHY THIS NEEDS INVESTIGATION
+
+Repeated failures may indicate someone trying to guess a password.
+The successful login afterwards makes it important to check whether
+the account was accessed by its legitimate owner.
+
+The activity is suspicious, but the logs alone do not prove an
+attack. The user may have entered an incorrect password several times.
+
+RECOMMENDED INVESTIGATION
+
+1. Ask whether the account owner recognizes the login.
+2. Check whether the source IP and device are expected.
+3. Review MFA results and related authentication logs.
+4. Review account activity after the successful login.
+5. Document findings and escalate if there is evidence of compromise.
+
+LIMITATIONS
+
+This report uses simulated data. The rule looks for five failed
+logins for the same account and IP within 10 minutes. It may miss
+slower attempts or attempts spread across different IP addresses.
